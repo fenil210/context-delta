@@ -43,7 +43,10 @@ def read_trials(path, expected):
     if not path.exists():
         return {}
     trials = {}
-    for line in path.read_text().splitlines():
+    content = path.read_text()
+    if content and not content.endswith("\n"):
+        raise ValueError(f"Unterminated trial in {path}. Back up the file and remove only the incomplete final line before resuming.")
+    for line in content.splitlines():
         row = json.loads(line)
         key = row["case_id"], row["arm"]
         if key in trials or key not in expected:

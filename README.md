@@ -25,7 +25,7 @@ bench report --output runs/release-17
 python -m unittest discover -s tests
 ```
 
-After fetching, `bench validate` verifies the cached sources without network access. Run one process per output directory. Reuse the same command to resume a partial run; incompatible manifests are rejected. Reports require every trial and verify the prompt hashes before rescoring. The manifest and raw predictions remain in the run directory. Neither model weights nor copies of upstream documents go in Git.
+After fetching, `bench validate` verifies the cached sources without network access. Run one process per output directory. Reuse the same command to resume a partial run with complete JSONL rows. Resume and scoring reject rows that do not match the saved run, prompt, or logits. Reports require every trial. If a write was interrupted mid-row, back up the file and remove only the incomplete final line before resuming. The manifest and raw predictions remain in the run directory. Neither model weights nor copies of upstream documents go in Git.
 
 The four comparisons are the original document, the revised document, the original plus a generated diff, and no document. Scoring distinguishes an exact stale answer from other errors, unchanged questions from changed questions, and knowing the new answer from getting **both** versions right. This forced-choice development run does not measure end-to-end latency or establish an architecture gain.
 

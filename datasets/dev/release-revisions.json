@@ -440,6 +440,10 @@
           "file": "go-1.23.12-godebug.md",
           "lines": [
             [
+              67,
+              85
+            ],
+            [
               153,
               160
             ]
@@ -469,7 +473,7 @@
       "new_gold": "0",
       "old_gold": "1",
       "project": "go",
-      "question": "Using the current version's timer semantics and no compatibility override, what is cap(time.NewTimer(time.Hour).C)?"
+      "question": "Assume the main module's go directive matches the toolchain's major.minor release and no //go:debug overrides. Using the current version's timer semantics and no compatibility override, what is cap(time.NewTimer(time.Hour).C)?"
     },
     {
       "after": [
@@ -485,6 +489,10 @@
         {
           "file": "go-1.23.12-godebug.md",
           "lines": [
+            [
+              67,
+              85
+            ],
             [
               153,
               160
@@ -515,7 +523,7 @@
       "new_gold": "1",
       "old_gold": "1",
       "project": "go",
-      "question": "With GODEBUG=asynctimerchan=1 in the environment, what is cap(time.NewTimer(time.Hour).C)?"
+      "question": "Assume the main module's go directive matches the toolchain's major.minor release and no //go:debug overrides. With GODEBUG=asynctimerchan=1 in the environment, what is cap(time.NewTimer(time.Hour).C)?"
     }
   ],
   "schema_version": 1,

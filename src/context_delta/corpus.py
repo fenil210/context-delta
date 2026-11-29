@@ -13,7 +13,7 @@ LETTERS = "ABCD"
 HEX40 = re.compile(r"[0-9a-f]{40}")
 HEX64 = re.compile(r"[0-9a-f]{64}")
 SOURCE_ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]*")
-RAW_PATH = re.compile(r"https://raw\.githubusercontent\.com/[\w.-]+/[\w.-]+/([0-9a-f]{40})/[\w./-]+")
+RAW_PATH = re.compile(r"https://raw\.githubusercontent\.com/([\w.-]+/[\w.-]+)/([0-9a-f]{40})/[\w./-]+")
 MAX_SOURCE_BYTES = 8 * 1024 * 1024
 
 
@@ -46,12 +46,26 @@ def read_manifest(path):
     raw = json.loads(path.read_text())
     if raw["schema_version"] != 1 or raw["split"] != "development":
         raise ValueError("Expected a version 1 development manifest.")
+    repositories = {}
     for name, source in raw["sources"].items():
         url = RAW_PATH.fullmatch(source["url"])
         if not (SOURCE_ID.fullmatch(name) and url and HEX40.fullmatch(source["commit"])
-                and url[1] == source["commit"] and ".." not in source["url"].split("/")
+                and url[2] == source["commit"] and ".." not in source["url"].split("/")
                 and HEX64.fullmatch(source["sha256"]) and source["license"]):
             raise ValueError(f"Invalid source pin: {name}")
+        repositories[name] = url[1]
+    groups = {}
+    for case in raw["cases"]:
+        project = case["project"]
+        files = [{span["file"] for span in case[arm]} for arm in ("before", "after")]
+        repos = {repositories[file] for snapshot in files for file in snapshot}
+        pair = tuple({raw["sources"][file]["commit"] for file in snapshot} for snapshot in files)
+        if (len(repos) != 1 or next(iter(repos)).rsplit("/", 1)[-1] != project
+                or any(len(commits) != 1 for commits in pair) or pair[0] == pair[1]):
+            raise ValueError(f"Evidence is not a consistent revision pair: {case['id']}")
+        group = project, case["family"]
+        if groups.setdefault(group, pair) != pair:
+            raise ValueError(f"Conflicting revision pair in group: {group}")
     return raw
 
 

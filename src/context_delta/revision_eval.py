@@ -3,12 +3,13 @@
 import argparse
 import hashlib
 import json
+import math
 import platform
 from pathlib import Path
 
 from .corpus import ARMS, LETTERS, load_cases
 from .qualify import MODELS
-from .run import initialize_run, read_trials, record_line
+from .run import digest, initialize_run, read_trials, record_line
 
 
 def sha256(data):
@@ -19,13 +20,22 @@ def corpus_tasks(cases):
     return {(case.id, arm): (case, prompt) for case in cases for arm, prompt in case.prompts()}
 
 
-def record_scores(cases, tasks, trials):
+def validate_trials(tasks, trials, run_hash):
+    for key, row in trials.items():
+        case, prompt = tasks[key]
+        logits = row.get("choice_logits")
+        if (row.get("run_sha256") != run_hash or row.get("prompt_sha256") != sha256(prompt.encode())
+                or not isinstance(logits, list) or len(logits) != len(case.choices)
+                or any(type(value) is not float or not math.isfinite(value) for value in logits)):
+            raise ValueError(f"Trial does not match the run or prompt: {key}")
+        if row.get("answer") != case.choices[max(range(len(logits)), key=logits.__getitem__)]:
+            raise ValueError(f"Trial answer does not match its logits: {key}")
+
+
+def record_scores(cases, tasks, trials, run_hash):
+    validate_trials(tasks, trials, run_hash)
     if trials.keys() != tasks.keys():
         raise ValueError(f"Expected {len(tasks)} trials; found {len(trials)}. Resume the run before scoring.")
-    for key, (case, prompt) in tasks.items():
-        row = trials[key]
-        if row["answer"] not in case.choices or row["prompt_sha256"] != sha256(prompt.encode()):
-            raise ValueError(f"Trial does not match the corpus: {key}")
     changed = [case for case in cases if case.old_gold != case.new_gold]
     unchanged = [case for case in cases if case.old_gold == case.new_gold]
 
@@ -59,14 +69,17 @@ def run_predictions(tasks, output, corpus_hash, size, threads):
     torch.set_num_threads(threads)
     torch.set_num_interop_threads(1)
     files = ("corpus.py", "qualify.py", "revision_eval.py", "run.py")
-    path = initialize_run(output, {
-        "schema_version": 1, "experiment": "upstream-release-revisions",
+    manifest = {
+        "schema_version": 2, "experiment": "upstream-release-revisions",
         "corpus_sha256": corpus_hash, "model": name, "model_revision": revision, "dtype": dtype,
         "torch": torch.__version__, "transformers": transformers.__version__,
         "python": platform.python_version(), "platform": platform.platform(), "threads": threads,
         "code_sha256": {file: sha256(Path(__file__).with_name(file).read_bytes()) for file in files},
-    })
+    }
+    run_hash = digest(manifest)
+    path = initialize_run(output, manifest)
     trials = read_trials(path, tasks)
+    validate_trials(tasks, trials, run_hash)
     if len(trials) == len(tasks):
         return
     tokenizer = transformers.AutoTokenizer.from_pretrained(name, revision=revision, trust_remote_code=False)
@@ -91,7 +104,7 @@ def run_predictions(tasks, output, corpus_hash, size, threads):
             logits = model(input_ids=torch.tensor([tokens]), logits_to_keep=1).logits[0, -1, indices]
             out.write(record_line({
                 "case_id": key[0], "arm": key[1], "answer": case.choices[int(logits.argmax())],
-                "prompt_sha256": sha256(prompt.encode()), "prompt_tokens": len(tokens),
+                "run_sha256": run_hash, "prompt_sha256": sha256(prompt.encode()), "prompt_tokens": len(tokens),
                 "choice_logits": logits.float().tolist(),
             }))
 
@@ -125,9 +138,10 @@ def main():
         run_predictions(tasks, args.output, corpus_hash, args.model_size, args.threads)
         return
     stored = json.loads((args.output / "manifest.json").read_text())
-    if stored["schema_version"] != 1 or stored["experiment"] != "upstream-release-revisions" or stored["corpus_sha256"] != corpus_hash:
-        raise ValueError("Run manifest does not match this corpus.")
-    report = record_scores(cases, tasks, read_trials(args.output / "trials.jsonl", tasks))
+    if (stored["schema_version"] != 2 or stored["experiment"] != "upstream-release-revisions"
+            or stored["corpus_sha256"] != corpus_hash):
+        raise ValueError("Run manifest does not match this corpus or result format.")
+    report = record_scores(cases, tasks, read_trials(args.output / "trials.jsonl", tasks), digest(stored))
     print(json.dumps(report, indent=2))
 
 
