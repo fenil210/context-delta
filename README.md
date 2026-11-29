@@ -24,8 +24,16 @@ Four synthetic edit types: a direct replacement, a replacement referred to later
 
 Forward time includes a fresh CPU pass over the prompt. It excludes tokenization, download, model initialization, and output generation. The appended correction arm does **not** reuse a prefix cache here; its timing is not a comparison against a cached correction. Defaults are a smoke-sized synthetic pilot, not a held-out benchmark or evidence that an architectural change is needed.
 
-Before evaluating a new architecture, add a true prefix-cache baseline, measure end-to-end latency, and check that results generalize to documents and edit templates absent from development.
+## Exact-prefix timing control
+
+```sh
+python -m context_delta.prefix --output runs/prefix.jsonl
+```
+
+This separate probe starts with the original prompt's KV cache, reuses the longest unchanged token prefix, and reruns the remaining tokens. It checks the resulting next-token logits against a fresh forward. The first JSONL line records the configuration; later lines hold matched timings, reused-token counts, and max logit error. The warm timing includes building the cache view and forwarding the suffix, not building the original cache, tokenization, or answer generation. Run the probe on an idle machine for timing comparisons.
+
+Before evaluating a new architecture, measure end-to-end latency and check that results generalize to documents and edit templates absent from development.
 
 ## References
 
-[PatchKV](https://arxiv.org/abs/2609.26219) and [Models Take Notes at Prefill](https://arxiv.org/abs/2606.17107) are close prior work on stale state after edits. [KVLink](https://github.com/UCSB-NLP-Chang/KVLink) and [LongBench](https://github.com/THUDM/LongBench) are references for recording checkpoint provenance and retaining predictions separately from scoring.
+[PatchKV](https://arxiv.org/abs/2609.26219) and [Models Take Notes at Prefill](https://arxiv.org/abs/2606.17107) study stale states after edits. [SMem](https://arxiv.org/abs/2609.32395) establishes exact editing for block-local memory, and [CEPE](https://arxiv.org/abs/2402.16617) shows how chunkwise encoding can be added to a frozen decoder. [KVLink](https://github.com/UCSB-NLP-Chang/KVLink) and [LongBench](https://github.com/THUDM/LongBench) are references for recording checkpoint provenance and retaining predictions separately from scoring.

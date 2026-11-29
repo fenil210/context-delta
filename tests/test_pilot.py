@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from context_delta.cases import UNLISTED, make_cases
+from context_delta.prefix import common_prefix_length
 from context_delta.run import initialize_run, read_trials, record_line, summarize
 
 
@@ -29,6 +30,13 @@ class CasesTest(unittest.TestCase):
                 else:
                     self.assertIn(f" is {case.after}.", case.updated)
                     self.assertNotEqual(case.before, case.after)
+
+
+class PrefixTest(unittest.TestCase):
+    def test_reuse_stops_at_the_first_changed_token(self):
+        self.assertEqual(common_prefix_length([1, 2, 3, 4], [1, 9, 3, 4]), 1)
+        self.assertEqual(common_prefix_length([1, 2, 3], [1, 2]), 2)
+        self.assertEqual(common_prefix_length([1], [9]), 0)
 
 
 class RunTest(unittest.TestCase):
