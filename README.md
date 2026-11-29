@@ -34,6 +34,15 @@ This separate probe starts with the original prompt's KV cache, reuses the longe
 
 Before evaluating a new architecture, measure end-to-end latency and check that results generalize to documents and edit templates absent from development.
 
+## Qualify the reader before testing edits
+
+```sh
+python -m context_delta.qualify --model-size 0.6 --output runs/qualify-06
+python -m context_delta.qualify --model-size 1.7 --output runs/qualify-17
+```
+
+The same 16 answer keys are tested with a direct lookup and with a two-hop lookup. For the two-hop question, the records are either adjacent or separated by unrelated text. None of these documents has been edited. A configuration must get at least 13 of 16 distant questions right before it is used to judge edit failures on this task. This is a synthetic development gate, not a general reasoning benchmark. The 0.6B run uses FP32 and the 1.7B run uses BF16, so the comparison does not isolate model size.
+
 ## References
 
 [PatchKV](https://arxiv.org/abs/2609.26219) and [Models Take Notes at Prefill](https://arxiv.org/abs/2606.17107) study stale states after edits. [SMem](https://arxiv.org/abs/2609.32395) establishes exact editing for block-local memory, and [CEPE](https://arxiv.org/abs/2402.16617) shows how chunkwise encoding can be added to a frozen decoder. [KVLink](https://github.com/UCSB-NLP-Chang/KVLink) and [LongBench](https://github.com/THUDM/LongBench) are references for recording checkpoint provenance and retaining predictions separately from scoring.
