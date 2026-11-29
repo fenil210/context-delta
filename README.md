@@ -1,0 +1,31 @@
+# Context Delta
+
+Can a small language model update its interpretation of a document without reading the whole document again?
+
+This repository starts with a baseline, not a proposed model. It measures what happens when Qwen3-0.6B sees a revised document versus the original plus an explicit correction. The original document is a control: if the model cannot answer it correctly, a wrong answer after editing is harder to interpret.
+
+## Run the pilot
+
+Python 3.12 on CPU was used for the first run. The runner downloads the pinned Qwen checkpoint on first use.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+python -m context_delta.run --output runs/pilot
+python -m unittest discover -s tests
+```
+
+Use the same command and output directory to resume. The runner refuses to mix runs with different settings, source, or environments. Each run saves a manifest, per-case predictions and timing in JSONL, and a summary. Model weights and generated results do not go in Git.
+
+## What it measures
+
+Four synthetic edit types: a direct replacement, a replacement referred to later in the document, a deletion, and an edit unrelated to the question. Each case has a generated answer key and shuffled choices. The model picks from the next-token logits for A, B, and C; there is no model-based judge. “Stale” means the answer is the exact pre-edit value when the gold answer changed.
+
+Forward time includes a fresh CPU pass over the prompt. It excludes tokenization, download, model initialization, and output generation. The appended correction arm does **not** reuse a prefix cache here; its timing is not a comparison against a cached correction. Defaults are a smoke-sized synthetic pilot, not a held-out benchmark or evidence that an architectural change is needed.
+
+Before evaluating a new architecture, add a true prefix-cache baseline, measure end-to-end latency, and check that results generalize to documents and edit templates absent from development.
+
+## References
+
+[PatchKV](https://arxiv.org/abs/2609.26219) and [Models Take Notes at Prefill](https://arxiv.org/abs/2606.17107) are close prior work on stale state after edits. [KVLink](https://github.com/UCSB-NLP-Chang/KVLink) and [LongBench](https://github.com/THUDM/LongBench) are references for recording checkpoint provenance and retaining predictions separately from scoring.
