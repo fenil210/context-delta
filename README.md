@@ -20,7 +20,7 @@ Use the same command and output directory to resume. The runner refuses to mix r
 
 ## What it measures
 
-Four synthetic edit types: a direct replacement, a replacement referred to later in the document, a deletion, and an edit unrelated to the question. Each case has a generated answer key and shuffled choices. The model picks from the next-token logits for A, B, and C; there is no model-based judge. “Stale” means the answer is the exact pre-edit value when the gold answer changed.
+Four synthetic edit types: a direct replacement, a replacement referred to later in the document, a deletion, and an edit unrelated to the question. Each case has a generated answer key and shuffled choices. The model picks from the next-token logits for A, B, and C after a fixed assistant-side `Answer:` prefix; there is no model-based judge. Pass `--answer-format letter` to score the first assistant token instead. “Stale” means the answer is the exact pre-edit value when the gold answer changed.
 
 Forward time includes a fresh CPU pass over the prompt. It excludes tokenization, download, model initialization, and output generation. The appended correction arm does **not** reuse a prefix cache here; its timing is not a comparison against a cached correction. Defaults are a smoke-sized synthetic pilot, not a held-out benchmark or evidence that an architectural change is needed.
 
