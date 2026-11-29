@@ -4,6 +4,8 @@ Can a small language model update its interpretation of a document without readi
 
 This repository starts with a baseline, not a proposed model. It measures what happens when Qwen3-0.6B sees a revised document versus the original plus an explicit correction. The original document is a control: if the model cannot answer it correctly, a wrong answer after editing is harder to interpret.
 
+The [study protocol](docs/study.md) defines how development checks differ from the held-out evaluation.
+
 ## Run the pilot
 
 Python 3.12 on CPU was used for the first run. The runner downloads the pinned Qwen checkpoint on first use.
