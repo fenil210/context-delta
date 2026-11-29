@@ -107,6 +107,7 @@ def run(args):
         "device": "cpu",
         "dtype": "float32",
         "threads": args.threads,
+        "answer_format": args.answer_format,
         "python": platform.python_version(),
         "machine": platform.machine(),
         "system": platform.system(),
@@ -126,7 +127,9 @@ def run(args):
         model = transformers.AutoModelForCausalLM.from_pretrained(
             MODEL, revision=REVISION, torch_dtype=torch.float32, trust_remote_code=False, use_safetensors=True,
         ).eval()
-        ids = [tokenizer.encode(letter, add_special_tokens=False) for letter in LETTERS]
+        starter = "Answer:" if args.answer_format == "completion-prefix" else ""
+        prefix_ids = tokenizer.encode(starter, add_special_tokens=False)
+        ids = [tokenizer.encode((" " if starter else "") + letter, add_special_tokens=False) for letter in LETTERS]
         if any(len(tokens) != 1 for tokens in ids) or len({x[0] for x in ids}) != len(LETTERS):
             raise ValueError("Expected one distinct token for each answer letter.")
         indices = [tokens[0] for tokens in ids]
@@ -141,6 +144,8 @@ def run(args):
                         [{"role": "user", "content": case.prompt(arm)}],
                         tokenize=True, add_generation_prompt=True, enable_thinking=False, return_tensors="pt",
                     )
+                    if prefix_ids:
+                        prompt = torch.cat((prompt, torch.tensor([prefix_ids])), dim=1)
                     start = time.perf_counter_ns()
                     logits = model(input_ids=prompt, use_cache=True, logits_to_keep=1).logits[0, -1]
                     forward_ms = (time.perf_counter_ns() - start) / 1e6
@@ -173,6 +178,7 @@ def main():
     parser.add_argument("--per-family", type=int, default=4)
     parser.add_argument("--filler-records", type=int, default=28)
     parser.add_argument("--threads", type=int, default=6)
+    parser.add_argument("--answer-format", choices=("letter", "completion-prefix"), default="completion-prefix")
     args = parser.parse_args()
     if args.threads < 1:
         parser.error("--threads must be positive")
