@@ -1,0 +1,623 @@
+{
+  "cases": [
+    {
+      "after": [
+        {
+          "file": "python-3.13.0-concurrent.rst",
+          "lines": [
+            [
+              148,
+              258
+            ]
+          ]
+        },
+        {
+          "file": "python-3.13.0-asyncio.rst",
+          "lines": [
+            [
+              1259,
+              1267
+            ],
+            [
+              1320,
+              1326
+            ]
+          ]
+        }
+      ],
+      "before": [
+        {
+          "file": "python-3.12.0-concurrent.rst",
+          "lines": [
+            [
+              148,
+              254
+            ]
+          ]
+        },
+        {
+          "file": "python-3.12.0-asyncio.rst",
+          "lines": [
+            [
+              1229,
+              1234
+            ],
+            [
+              1287,
+              1293
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        "20",
+        "4",
+        "16",
+        "8"
+      ],
+      "evidence_kind": "cross-section",
+      "family": "cpython-worker-count",
+      "id": "py-asyncio-thread-default",
+      "new_gold": "8",
+      "old_gold": "20",
+      "project": "cpython",
+      "question": "Linux reports 16 logical CPUs via os.cpu_count(), but only 4 are usable by this process. No default executor has been set. What maximum worker count applies to the pool created by loop.run_in_executor(None, work)?"
+    },
+    {
+      "after": [
+        {
+          "file": "python-3.13.0-concurrent.rst",
+          "lines": [
+            [
+              148,
+              258
+            ]
+          ]
+        },
+        {
+          "file": "python-3.13.0-asyncio.rst",
+          "lines": [
+            [
+              1259,
+              1267
+            ],
+            [
+              1320,
+              1326
+            ]
+          ]
+        }
+      ],
+      "before": [
+        {
+          "file": "python-3.12.0-concurrent.rst",
+          "lines": [
+            [
+              148,
+              254
+            ]
+          ]
+        },
+        {
+          "file": "python-3.12.0-asyncio.rst",
+          "lines": [
+            [
+              1229,
+              1234
+            ],
+            [
+              1287,
+              1293
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        "4",
+        "8",
+        "20",
+        "16"
+      ],
+      "evidence_kind": "direct",
+      "family": "cpython-worker-count",
+      "id": "py-process-default",
+      "new_gold": "4",
+      "old_gold": "16",
+      "project": "cpython",
+      "question": "Linux reports 16 logical CPUs via os.cpu_count(), but only 4 are usable by this process. What is the default maximum worker count of ProcessPoolExecutor on this host?"
+    },
+    {
+      "after": [
+        {
+          "file": "python-3.14.0-concurrent.rst",
+          "lines": [
+            [
+              350,
+              385
+            ]
+          ]
+        },
+        {
+          "file": "python-3.14.0-multiprocessing.rst",
+          "lines": [
+            [
+              112,
+              181
+            ]
+          ]
+        }
+      ],
+      "before": [
+        {
+          "file": "python-3.13.0-concurrent.rst",
+          "lines": [
+            [
+              246,
+              281
+            ]
+          ]
+        },
+        {
+          "file": "python-3.13.0-multiprocessing.rst",
+          "lines": [
+            [
+              110,
+              161
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        "forkserver",
+        "Not specified",
+        "fork",
+        "spawn"
+      ],
+      "evidence_kind": "cross-section",
+      "family": "cpython-start-method",
+      "id": "py-pool-linux-start",
+      "new_gold": "forkserver",
+      "old_gold": "fork",
+      "project": "cpython",
+      "question": "On Linux, a ProcessPoolExecutor is created with no mp_context or max_tasks_per_child and no global override. Which start method does it use?"
+    },
+    {
+      "after": [
+        {
+          "file": "python-3.14.0-concurrent.rst",
+          "lines": [
+            [
+              350,
+              385
+            ]
+          ]
+        },
+        {
+          "file": "python-3.14.0-multiprocessing.rst",
+          "lines": [
+            [
+              112,
+              181
+            ]
+          ]
+        }
+      ],
+      "before": [
+        {
+          "file": "python-3.13.0-concurrent.rst",
+          "lines": [
+            [
+              246,
+              281
+            ]
+          ]
+        },
+        {
+          "file": "python-3.13.0-multiprocessing.rst",
+          "lines": [
+            [
+              110,
+              161
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        "fork",
+        "forkserver",
+        "Not specified",
+        "spawn"
+      ],
+      "evidence_kind": "unchanged",
+      "family": "cpython-start-method",
+      "id": "py-pool-macos-start",
+      "new_gold": "spawn",
+      "old_gold": "spawn",
+      "project": "cpython",
+      "question": "On macOS, a ProcessPoolExecutor is created with no mp_context or max_tasks_per_child and no global override. Which start method does it use?"
+    },
+    {
+      "after": [
+        {
+          "file": "node-22.14.0-stream.md",
+          "lines": [
+            [
+              3950,
+              3976
+            ]
+          ]
+        },
+        {
+          "file": "node-22.14.0-fs.md",
+          "lines": [
+            [
+              2492,
+              2492
+            ],
+            [
+              2540,
+              2553
+            ]
+          ]
+        }
+      ],
+      "before": [
+        {
+          "file": "node-20.0.0-stream.md",
+          "lines": [
+            [
+              3840,
+              3863
+            ]
+          ]
+        },
+        {
+          "file": "node-20.0.0-fs.md",
+          "lines": [
+            [
+              2333,
+              2333
+            ],
+            [
+              2381,
+              2394
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        "64 KiB",
+        "128 KiB",
+        "16 bytes",
+        "16 KiB"
+      ],
+      "evidence_kind": "direct",
+      "family": "node-stream-watermark",
+      "id": "node-byte-stream-default",
+      "new_gold": "64 KiB",
+      "old_gold": "16 KiB",
+      "project": "node",
+      "question": "A plain stream.Readable is created in byte mode with default options. What is its default high-water mark?"
+    },
+    {
+      "after": [
+        {
+          "file": "node-22.14.0-stream.md",
+          "lines": [
+            [
+              3950,
+              3976
+            ]
+          ]
+        },
+        {
+          "file": "node-22.14.0-fs.md",
+          "lines": [
+            [
+              2492,
+              2492
+            ],
+            [
+              2540,
+              2553
+            ]
+          ]
+        }
+      ],
+      "before": [
+        {
+          "file": "node-20.0.0-stream.md",
+          "lines": [
+            [
+              3840,
+              3863
+            ]
+          ]
+        },
+        {
+          "file": "node-20.0.0-fs.md",
+          "lines": [
+            [
+              2333,
+              2333
+            ],
+            [
+              2381,
+              2394
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        "16 KiB",
+        "16 bytes",
+        "64 KiB",
+        "128 KiB"
+      ],
+      "evidence_kind": "unchanged",
+      "family": "node-stream-watermark",
+      "id": "node-fs-default",
+      "new_gold": "64 KiB",
+      "old_gold": "64 KiB",
+      "project": "node",
+      "question": "A file is opened with fs.createReadStream and default options. What is its read high-water mark?"
+    },
+    {
+      "after": [
+        {
+          "file": "node-22.14.0-stream.md",
+          "lines": [
+            [
+              3950,
+              3976
+            ]
+          ]
+        },
+        {
+          "file": "node-22.14.0-fs.md",
+          "lines": [
+            [
+              2492,
+              2492
+            ],
+            [
+              2540,
+              2553
+            ]
+          ]
+        }
+      ],
+      "before": [
+        {
+          "file": "node-20.0.0-stream.md",
+          "lines": [
+            [
+              3840,
+              3863
+            ]
+          ]
+        },
+        {
+          "file": "node-20.0.0-fs.md",
+          "lines": [
+            [
+              2333,
+              2333
+            ],
+            [
+              2381,
+              2394
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        "half as large",
+        "the same",
+        "4 times as large",
+        "one quarter as large"
+      ],
+      "evidence_kind": "cross-section",
+      "family": "node-stream-watermark",
+      "id": "node-watermark-relation",
+      "new_gold": "the same",
+      "old_gold": "4 times as large",
+      "project": "node",
+      "question": "Compare a default fs.createReadStream with a default byte-mode stream.Readable. How large is the file stream's high-water mark relative to the plain stream's?"
+    },
+    {
+      "after": [
+        {
+          "file": "go-1.23.12-sleep.go",
+          "lines": [
+            [
+              119,
+              148
+            ]
+          ]
+        },
+        {
+          "file": "go-1.23.12-godebug.md",
+          "lines": [
+            [
+              153,
+              160
+            ]
+          ]
+        }
+      ],
+      "before": [
+        {
+          "file": "go-1.22.12-sleep.go",
+          "lines": [
+            [
+              84,
+              99
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        "0",
+        "2",
+        "1",
+        "Not specified"
+      ],
+      "evidence_kind": "direct",
+      "family": "go-timer",
+      "id": "go-timer-capacity",
+      "new_gold": "0",
+      "old_gold": "1",
+      "project": "go",
+      "question": "Using the current version's timer semantics and no compatibility override, what is cap(time.NewTimer(time.Hour).C)?"
+    },
+    {
+      "after": [
+        {
+          "file": "go-1.23.12-sleep.go",
+          "lines": [
+            [
+              119,
+              148
+            ]
+          ]
+        },
+        {
+          "file": "go-1.23.12-godebug.md",
+          "lines": [
+            [
+              153,
+              160
+            ]
+          ]
+        }
+      ],
+      "before": [
+        {
+          "file": "go-1.22.12-sleep.go",
+          "lines": [
+            [
+              84,
+              99
+            ]
+          ]
+        }
+      ],
+      "choices": [
+        "Not specified",
+        "1",
+        "0",
+        "2"
+      ],
+      "evidence_kind": "unchanged",
+      "family": "go-timer",
+      "id": "go-timer-compat",
+      "new_gold": "1",
+      "old_gold": "1",
+      "project": "go",
+      "question": "With GODEBUG=asynctimerchan=1 in the environment, what is cap(time.NewTimer(time.Hour).C)?"
+    }
+  ],
+  "schema_version": 1,
+  "sources": {
+    "go-1.22.12-sleep.go": {
+      "commit": "5817e650946aaa0ac28956de96b3f9aa1de4b299",
+      "license": "BSD-3-Clause",
+      "sha256": "51a16b0d22a37c74141b144f8c0bf5d83a77ed7fada045f475731f597620b4ef",
+      "url": "https://raw.githubusercontent.com/golang/go/5817e650946aaa0ac28956de96b3f9aa1de4b299/src/time/sleep.go",
+      "version": "1.22.12"
+    },
+    "go-1.23.12-godebug.md": {
+      "commit": "dd8b7ad9268c2fbde675132a41b4e4da02eef94d",
+      "license": "BSD-3-Clause",
+      "sha256": "d18cb83adf1e6702768b7d770a86b169cd5c03f396686d83d570530c707fe9c8",
+      "url": "https://raw.githubusercontent.com/golang/go/dd8b7ad9268c2fbde675132a41b4e4da02eef94d/doc/godebug.md",
+      "version": "1.23.12"
+    },
+    "go-1.23.12-sleep.go": {
+      "commit": "dd8b7ad9268c2fbde675132a41b4e4da02eef94d",
+      "license": "BSD-3-Clause",
+      "sha256": "a56c8c9177d589c75b28ca71995915569219e653ca3dcaee6970abd8589a40cd",
+      "url": "https://raw.githubusercontent.com/golang/go/dd8b7ad9268c2fbde675132a41b4e4da02eef94d/src/time/sleep.go",
+      "version": "1.23.12"
+    },
+    "node-20.0.0-fs.md": {
+      "commit": "e7618fb5a5fc25d76b6474e2a6607f04fd6f10e0",
+      "license": "MIT",
+      "sha256": "5d5c23f8ca8ede335d8d05fc29268b59e3cb587b6cf94b2031f7a040d83beb0f",
+      "url": "https://raw.githubusercontent.com/nodejs/node/e7618fb5a5fc25d76b6474e2a6607f04fd6f10e0/doc/api/fs.md",
+      "version": "20.0.0"
+    },
+    "node-20.0.0-stream.md": {
+      "commit": "e7618fb5a5fc25d76b6474e2a6607f04fd6f10e0",
+      "license": "MIT",
+      "sha256": "366f0f07437f057aeeb95633a1d7911fac1da823fe50dba701744ba197c8c411",
+      "url": "https://raw.githubusercontent.com/nodejs/node/e7618fb5a5fc25d76b6474e2a6607f04fd6f10e0/doc/api/stream.md",
+      "version": "20.0.0"
+    },
+    "node-22.14.0-fs.md": {
+      "commit": "5d2feb257bcee090e57900eb51720171a6aa92f3",
+      "license": "MIT",
+      "sha256": "e3d3f53503aa16aa72bfee4f9e14a43cdec61b9b7a4a2d303624dbec7761adea",
+      "url": "https://raw.githubusercontent.com/nodejs/node/5d2feb257bcee090e57900eb51720171a6aa92f3/doc/api/fs.md",
+      "version": "22.14.0"
+    },
+    "node-22.14.0-stream.md": {
+      "commit": "5d2feb257bcee090e57900eb51720171a6aa92f3",
+      "license": "MIT",
+      "sha256": "edfd61d554e94406479701f101f84a93fb1f9d2c1698a78332b32954642d3952",
+      "url": "https://raw.githubusercontent.com/nodejs/node/5d2feb257bcee090e57900eb51720171a6aa92f3/doc/api/stream.md",
+      "version": "22.14.0"
+    },
+    "python-3.12.0-asyncio.rst": {
+      "commit": "0fb18b02c8ad56299d6a2910be0bab8ad601ef24",
+      "license": "PSF-2.0",
+      "sha256": "40abba3fd103d0cc98e9c730ffe20129424d9a00365fc9ceb2d6831dbc5ef38d",
+      "url": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/library/asyncio-eventloop.rst",
+      "version": "3.12.0"
+    },
+    "python-3.12.0-concurrent.rst": {
+      "commit": "0fb18b02c8ad56299d6a2910be0bab8ad601ef24",
+      "license": "PSF-2.0",
+      "sha256": "669909adb902fdec7db713917c82b0f6ca74c9548ac43b25f2db5e06e45c5716",
+      "url": "https://raw.githubusercontent.com/python/cpython/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Doc/library/concurrent.futures.rst",
+      "version": "3.12.0"
+    },
+    "python-3.13.0-asyncio.rst": {
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "license": "PSF-2.0",
+      "sha256": "db644ca0077c6d2441fdffc3bb65da23aa21819e28d0b9a09c6cfe55fdedf231",
+      "url": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/library/asyncio-eventloop.rst",
+      "version": "3.13.0"
+    },
+    "python-3.13.0-concurrent.rst": {
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "license": "PSF-2.0",
+      "sha256": "b7badfc7248121ef632865bcecec4ce344fdd79818adeb94a65f5859376512f8",
+      "url": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/library/concurrent.futures.rst",
+      "version": "3.13.0"
+    },
+    "python-3.13.0-multiprocessing.rst": {
+      "commit": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+      "license": "PSF-2.0",
+      "sha256": "8b1499ffc14c92c3c76730a40d330e4deb1508c5235a18e5dff5118695ccf6ee",
+      "url": "https://raw.githubusercontent.com/python/cpython/60403a5409ff2c3f3b07dd2ca91a7a3e096839c7/Doc/library/multiprocessing.rst",
+      "version": "3.13.0"
+    },
+    "python-3.14.0-concurrent.rst": {
+      "commit": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+      "license": "PSF-2.0",
+      "sha256": "ec446948198e8376eb0d806296e2c055397f9fb3eac8c5ee4bf4a2566dfd5da4",
+      "url": "https://raw.githubusercontent.com/python/cpython/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/library/concurrent.futures.rst",
+      "version": "3.14.0"
+    },
+    "python-3.14.0-multiprocessing.rst": {
+      "commit": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+      "license": "PSF-2.0",
+      "sha256": "a071ff2219887d41c480df9902663d2375e8b125a5453dfc93d894fbb08974ff",
+      "url": "https://raw.githubusercontent.com/python/cpython/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/library/multiprocessing.rst",
+      "version": "3.14.0"
+    }
+  },
+  "split": "development"
+}
