@@ -1,0 +1,25 @@
+{
+  "repo": "Qwen/Qwen3.5-0.8B",
+  "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "n_params": 752393024,
+  "gdn_layers": 18,
+  "rank": 4,
+  "gate_params": 149760,
+  "prompt": "The capital of France is",
+  "seq_len": 5,
+  "match_threads": 1,
+  "init_exact_logits": true,
+  "init_max_abs_logit_diff": 0.0,
+  "init_n_logit_mismatch": 0,
+  "steps": 3,
+  "lr": 0.001,
+  "losses": [
+    3.5658977031707764,
+    3.568071126937866,
+    3.554624557495117
+  ],
+  "train_sec": 1.994,
+  "max_abs_gate_param_after": 0.08990919589996338,
+  "max_abs_up_weight_after": 0.003004917874932289,
+  "note": "Gates are up(down(h)) added to in_proj_b before sigmoid (beta) and to in_proj_a before softplus (alpha / decay). up is zero at init, so both pre-activations match stock and beta stays in (0, 1) and the decay stays <= 0. The bitwise comparison uses one CPU thread because multi-threaded bf16 GEMM on this host is not bitwise stable even for the unmodified model. The training steps repeat one short string. They only check that gradients flow."
+}

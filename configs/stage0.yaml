@@ -1,0 +1,39 @@
+# Stage-0 execution config. The gate rule is in src/hybridmem/eval/verdict.py
+# and docs/stage0_protocol.md. Do not retune it after seeing scores.
+seed: 1000
+n: 100
+# Priority order. 8K is the first preregistered gate length; 16K is the second;
+# 4K is required reporting and is not part of the gate.
+lengths: [8192, 16384, 4096]
+gate_tasks:
+  - niah_multikey_3
+  - niah_multivalue
+  - niah_multiquery
+  - vt
+other_tasks:
+  - niah_single_1
+  - qa_1
+# Official RULER tokens_to_generate (scripts/data/synthetic/constants.py).
+gen_tokens:
+  niah: 128
+  variable_tracking: 30
+  qa: 32
+# Smallest models first so a memory failure on 2B/1.7B still leaves the
+# 0.8B vs 0.6B comparison, which is enough for the gate.
+model_order:
+  - qwen35-0.8b
+  - qwen3-0.6b
+  - qwen35-2b
+  - qwen3-1.7b
+threads: 4
+dtype: bfloat16
+bootstrap_resamples: 10000
+bootstrap_seed: 0
+ruler_commit: db43f92ff634bbce1c33d1fb15858aec4bba509a
+gkamradt_commit: 021385d68d3202e37893e9d3cd29011c569abe30
+# sha256 of the essay text (not the JSON wrapper).
+essay_text_sha256: 43f7b0618626c4f2757d7e2b05327154d2782e6d0cac01d6595636d32a777869
+# sha256 of data/corpora/PaulGrahamEssays.json as written by build_essay_corpus.py.
+essay_file_sha256: cb540d94347639d8e23732b2ad9357952c21b8934f408a7b843c8abea8731219
+# sha256 of SQuAD dev-v2.0.json from rajpurkar.github.io.
+squad_sha256: 80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8

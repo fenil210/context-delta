@@ -1,0 +1,126 @@
+{
+  "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "cpu_count": 4,
+  "meminfo_head": [
+    "MemTotal:       16387328 kB",
+    "MemFree:        10013524 kB",
+    "MemAvailable:    9941376 kB",
+    "Buffers:             832 kB",
+    "Cached:           101876 kB"
+  ],
+  "torch": "2.15.0+cpu",
+  "cuda": false,
+  "threads": 4,
+  "bf16_gemm_tflops_4096": 3.502,
+  "qwen35_0_8b_params": 752393024,
+  "fla": "import failed: ModuleNotFoundError: No module named 'fla'",
+  "causal_conv1d": "import failed: ModuleNotFoundError: No module named 'causal_conv1d'",
+  "kernel_messages": [
+    "`causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.",
+    "`chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.",
+    "`causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.",
+    "`fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel."
+  ],
+  "timings": [
+    {
+      "kind": "prefill",
+      "model": "qwen35-0.8b",
+      "tokens": 1024,
+      "sec": 2.019,
+      "tok_per_s": 507.14
+    },
+    {
+      "kind": "prefill",
+      "model": "qwen35-0.8b",
+      "tokens": 4096,
+      "sec": 9.501,
+      "tok_per_s": 431.1
+    },
+    {
+      "kind": "prefill",
+      "model": "qwen35-0.8b",
+      "tokens": 8192,
+      "sec": 21.312,
+      "tok_per_s": 384.38
+    },
+    {
+      "kind": "generate",
+      "model": "qwen35-0.8b",
+      "prompt_tokens": 4096,
+      "new_tokens": 32,
+      "sec": 10.962
+    },
+    {
+      "kind": "generate",
+      "model": "qwen35-0.8b",
+      "prompt_tokens": 4096,
+      "new_tokens": 128,
+      "sec": 14.951
+    },
+    {
+      "kind": "prefill",
+      "model": "qwen35-0.8b",
+      "tokens": 16384,
+      "sec": 58.392,
+      "tok_per_s": 280.59
+    },
+    {
+      "kind": "prefill",
+      "model": "qwen3-0.6b",
+      "tokens": 4096,
+      "sec": 5.224,
+      "tok_per_s": 784.1,
+      "n_params": 596049920
+    },
+    {
+      "kind": "prefill",
+      "model": "qwen3-0.6b",
+      "tokens": 8192,
+      "sec": 10.127,
+      "tok_per_s": 808.9,
+      "n_params": 596049920
+    },
+    {
+      "kind": "prefill",
+      "model": "qwen3-0.6b",
+      "tokens": 16384,
+      "sec": 29.007,
+      "tok_per_s": 564.84,
+      "n_params": 596049920
+    },
+    {
+      "kind": "prefill",
+      "model": "qwen35-2b",
+      "tokens": 4096,
+      "sec": 18.361,
+      "tok_per_s": 223.08,
+      "n_params": 1881825088
+    },
+    {
+      "kind": "prefill",
+      "model": "qwen35-2b",
+      "tokens": 8192,
+      "sec": 27.168,
+      "tok_per_s": 301.53,
+      "n_params": 1881825088
+    },
+    {
+      "kind": "prefill",
+      "model": "qwen3-1.7b",
+      "tokens": 4096,
+      "sec": 12.595,
+      "tok_per_s": 325.2,
+      "n_params": 1720574976
+    },
+    {
+      "kind": "prefill",
+      "model": "qwen3-1.7b",
+      "tokens": 8192,
+      "sec": 18.698,
+      "tok_per_s": 438.12,
+      "n_params": 1720574976
+    }
+  ]
+}

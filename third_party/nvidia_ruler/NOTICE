@@ -1,0 +1,15 @@
+# Third-party code
+
+NVIDIA RULER (Apache-2.0), commit db43f92ff634bbce1c33d1fb15858aec4bba509a
+https://github.com/NVIDIA/RULER
+
+Vendored under third_party/nvidia_ruler/scripts/:
+- scripts/data/prepare.py (one local change: sys.executable instead of `python`)
+- scripts/data/synthetic/{niah,variable_tracking,qa,constants}.py and the other synthetic task files
+- scripts/data/{tokenizer,manifest_utils,template}.py
+- scripts/synthetic.yaml
+- scripts/eval/synthetic/constants.py (string-match metrics)
+
+Essay haystack text is not vendored. scripts/build_essay_corpus.py rebuilds it from
+gkamradt/LLMTest_NeedleInAHaystack@021385d68d3202e37893e9d3cd29011c569abe30.
+

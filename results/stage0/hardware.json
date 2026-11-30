@@ -1,0 +1,26 @@
+{
+  "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "cpu_count": 4,
+  "meminfo_head": [
+    "MemTotal:       16387328 kB",
+    "MemFree:        10013524 kB",
+    "MemAvailable:    9941376 kB",
+    "Buffers:             832 kB",
+    "Cached:           101876 kB"
+  ],
+  "torch": "2.15.0+cpu",
+  "cuda": false,
+  "threads": 4,
+  "bf16_gemm_tflops_4096": 3.502,
+  "qwen35_0_8b_params": 752393024,
+  "fla": "import failed: ModuleNotFoundError: No module named 'fla'",
+  "causal_conv1d": "import failed: ModuleNotFoundError: No module named 'causal_conv1d'",
+  "kernel_messages": [
+    "`causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.",
+    "`chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.",
+    "`causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.",
+    "`fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel."
+  ]
+}
