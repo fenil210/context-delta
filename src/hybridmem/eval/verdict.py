@@ -20,7 +20,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from hybridmem.data.scoring import official_percent, score_prediction
+from hybridmem.data.scoring import match_counts, official_percent, score_prediction
 from hybridmem.eval.stats import (
     bootstrap_macro_ci,
     bootstrap_macro_difference,
@@ -85,18 +85,21 @@ def summarize_cells(rows: list[dict], *, n_boot: int, seed: int) -> list[dict]:
         scores = []
         mismatches = 0
         seconds = []
+        hits = 0
+        trials = 0
         for item in items:
             group = item.get("task_group") or TASK_GROUP.get(task, "niah")
-            recomputed = score_prediction(group, item.get("pred") or "", item.get("gold") or [])
+            k, t = match_counts(group, item.get("pred") or "", item.get("gold") or [])
+            recomputed = (k / t) if t else 0.0
             if "score" in item and abs(float(item["score"]) - recomputed) > 1e-9:
                 mismatches += 1
             scores.append(recomputed)
+            hits += k
+            trials += t
             if "sec" in item:
                 seconds.append(float(item["sec"]))
         ci = bootstrap_mean_ci(scores, n_boot=n_boot, seed=seed)
-        wilson = None
-        if is_binary(scores):
-            wilson = wilson_interval(sum(scores), len(scores))
+        wilson = wilson_interval(hits, trials) if trials else None
         cells.append(
             {
                 "model_key": model_key,
@@ -117,6 +120,8 @@ def summarize_cells(rows: list[dict], *, n_boot: int, seed: int) -> list[dict]:
                 "ci_lo": None if ci is None else ci[1],
                 "ci_hi": None if ci is None else ci[2],
                 "official_percent": official_percent(scores),
+                "wilson_hits": hits,
+                "wilson_trials": trials,
                 "wilson_lo": None if wilson is None else wilson[0],
                 "wilson_hi": None if wilson is None else wilson[1],
                 "mean_sec": (sum(seconds) / len(seconds)) if seconds else None,
@@ -294,18 +299,19 @@ def render_markdown(cells, aggs, gate, errors: list[dict]) -> str:
     lines.append("")
     lines.append("Difference is reference aggregate minus Qwen3.5-0.8B aggregate, in percentage points. Positive means the 0.8B trails.")
     lines.append("")
-    lines.append("| length | reference | n (ref / 0.8B, min over tasks) | deficit (points) | 95% CI | ≥10 | CI entirely ≥10 |")
+    lines.append("| length | reference | pairing | n (ref / 0.8B, min over tasks) | deficit (points) | 95% CI | ≥10 | CI entirely ≥10 |")
     lines.append("|---:|---|---|---:|---|---|---|")
     for comp in gate["comparisons"]:
         if comp["status"] != "complete":
             lines.append(
-                f"| {comp['length']} | {comp.get('reference', '—')} |  |  |  |  | incomplete: {comp['reason']} |"
+                f"| {comp['length']} | {comp.get('reference', '—')} |  |  |  |  |  | incomplete: {comp['reason']} |"
             )
             continue
         n_ref = min(comp["n"].values())
         n_small = min(comp["n_small"].values())
+        pairing = "paired by item index" if comp.get("paired") else "unpaired"
         lines.append(
-            f"| {comp['length']} | {comp['reference']} | {n_ref} / {n_small} | "
+            f"| {comp['length']} | {comp['reference']} | {pairing} | {n_ref} / {n_small} | "
             f"{comp['diff_points']:.1f} | [{comp['lo_points']:.1f}, {comp['hi_points']:.1f}] | "
             f"{'yes' if comp['trails_by_ge_10'] else 'no'} | "
             f"{'yes' if comp['ci_excludes_below_10'] else 'no'} |"
@@ -330,9 +336,14 @@ def render_markdown(cells, aggs, gate, errors: list[dict]) -> str:
     lines.append("")
     lines.append("## Every scored cell")
     lines.append("")
-    lines.append("Accuracy is the mean per-item RULER string-match score (partial credit on multi-answer tasks). Intervals are 95% bootstrap CIs. Wilson intervals are added when every item is binary. `sec` is mean wall-clock per item.")
+    lines.append(
+        "Accuracy is the mean per-item RULER string-match score. "
+        "The Wilson 95% interval treats each gold string as a Bernoulli trial "
+        "(QA: one trial per item, hit if any gold string appears). "
+        "The bootstrap interval resamples items. `sec` is mean wall-clock per item."
+    )
     lines.append("")
-    lines.append("| model | length | task | n | acc % | 95% boot CI | Wilson (binary) | official % | mean sec |")
+    lines.append("| model | length | task | n | acc % | Wilson 95% | 95% boot CI | official % | mean sec |")
     lines.append("|---|---:|---|---:|---:|---|---|---:|---:|")
     for cell in cells:
         wilson = ""

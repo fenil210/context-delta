@@ -1,0 +1,367 @@
+{
+  "ruler_commit": "db43f92ff634bbce1c33d1fb15858aec4bba509a",
+  "seed": 1000,
+  "n": 100,
+  "files": [
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "niah_multikey_3",
+      "max_seq_length": 8192,
+      "n": 100,
+      "sha256": "9b30aae468ba5f626c39947aa50ec0bbb9d9ed511e905dd312efeb4c1d40eae5",
+      "path": "data/ruler/qwen35/8192/niah_multikey_3/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "niah_multivalue",
+      "max_seq_length": 8192,
+      "n": 100,
+      "sha256": "2dcb1f392db57a17ffc8c7542e16d606b458c9228644f146894f553a71e45412",
+      "path": "data/ruler/qwen35/8192/niah_multivalue/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "niah_multiquery",
+      "max_seq_length": 8192,
+      "n": 100,
+      "sha256": "093a85eb032bfc61675501abf046a8504a60b886839d688f3002b13d6d04dfb7",
+      "path": "data/ruler/qwen35/8192/niah_multiquery/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "vt",
+      "max_seq_length": 8192,
+      "n": 100,
+      "sha256": "77eade3c328bf36efb81acff13261cb9eb012ccd24a1a3a31f72ded35fadcc15",
+      "path": "data/ruler/qwen35/8192/vt/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "niah_single_1",
+      "max_seq_length": 8192,
+      "n": 100,
+      "sha256": "260eb205ad3db868072ad5893caf2f0738d79e264334829b9032e25dfd125a91",
+      "path": "data/ruler/qwen35/8192/niah_single_1/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "qa_1",
+      "max_seq_length": 8192,
+      "n": 100,
+      "sha256": "80ffc3a494b325e36e71134f338503760cd66579a6f2fe458a9464f6dbcd0fd1",
+      "path": "data/ruler/qwen35/8192/qa_1/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "niah_multikey_3",
+      "max_seq_length": 16384,
+      "n": 100,
+      "sha256": "8f1f84e4160cb4236d5a6a2ff50419e8a56e754413b2081422559c71874c617a",
+      "path": "data/ruler/qwen35/16384/niah_multikey_3/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "niah_multivalue",
+      "max_seq_length": 16384,
+      "n": 100,
+      "sha256": "45cc9bcbeda1845439763596e71c432ee035a918f80b55ddea5285b2b984fb04",
+      "path": "data/ruler/qwen35/16384/niah_multivalue/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "niah_multiquery",
+      "max_seq_length": 16384,
+      "n": 100,
+      "sha256": "6ce0ded49e6f36db959b388b845451393c812cbbab4e1fc9af5ce6e00075b8ec",
+      "path": "data/ruler/qwen35/16384/niah_multiquery/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "vt",
+      "max_seq_length": 16384,
+      "n": 100,
+      "sha256": "d9aff9ef34b57bfa19fcbc13c53c543441f2a1c132c834adef0d140c26753956",
+      "path": "data/ruler/qwen35/16384/vt/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "niah_single_1",
+      "max_seq_length": 16384,
+      "n": 100,
+      "sha256": "d4db3b68fa4a52e70c0615f9a2dcf1d81d7543d6583804cfab4f037d3caf3fb0",
+      "path": "data/ruler/qwen35/16384/niah_single_1/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "qa_1",
+      "max_seq_length": 16384,
+      "n": 100,
+      "sha256": "acb863ea21f4574a2f40109bd15a340e5de75c47239327756f1e9136cbd52c40",
+      "path": "data/ruler/qwen35/16384/qa_1/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "niah_multikey_3",
+      "max_seq_length": 4096,
+      "n": 100,
+      "sha256": "5656379feecf3d2bb1ce2b7fbf57b2b965b0e8c2510bc6ad8af35a7fb1076f44",
+      "path": "data/ruler/qwen35/4096/niah_multikey_3/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "niah_multivalue",
+      "max_seq_length": 4096,
+      "n": 100,
+      "sha256": "4ebca75c87228bdb3180c05933a656b201b0392258c8be0af1e078dbb1176d42",
+      "path": "data/ruler/qwen35/4096/niah_multivalue/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "niah_multiquery",
+      "max_seq_length": 4096,
+      "n": 100,
+      "sha256": "2f87b84d3754e6e4cd72add40ffd7f50816a4efaf7d8e22d34a99538de9b5b4b",
+      "path": "data/ruler/qwen35/4096/niah_multiquery/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "vt",
+      "max_seq_length": 4096,
+      "n": 100,
+      "sha256": "a0cc978c5d4ee01c97cdd180a9bcd71d9962de0c5ebe20b5494e7928870862b5",
+      "path": "data/ruler/qwen35/4096/vt/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "niah_single_1",
+      "max_seq_length": 4096,
+      "n": 100,
+      "sha256": "10d8a3842a07ceca77b99811e5ef1bb219696ef79d968271ba5ee7ff6c17f727",
+      "path": "data/ruler/qwen35/4096/niah_single_1/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen35",
+      "tokenizer_repo": "Qwen/Qwen3.5-0.8B",
+      "tokenizer_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "task": "qa_1",
+      "max_seq_length": 4096,
+      "n": 100,
+      "sha256": "79ff3bdbe9b4c9fd2a265d61b32889ee08ec4670ec1a7c093aa9d26e05d9288c",
+      "path": "data/ruler/qwen35/4096/qa_1/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "niah_multikey_3",
+      "max_seq_length": 8192,
+      "n": 100,
+      "sha256": "57d93c4bf77791df01e5e1d195654ef16456933556df3c339ff65f2f42730bf4",
+      "path": "data/ruler/qwen3/8192/niah_multikey_3/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "niah_multivalue",
+      "max_seq_length": 8192,
+      "n": 100,
+      "sha256": "350f70caea1258b02420b89dac5110de258a8d8c8d0b3178c202329a619a2242",
+      "path": "data/ruler/qwen3/8192/niah_multivalue/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "niah_multiquery",
+      "max_seq_length": 8192,
+      "n": 100,
+      "sha256": "170fa65a19c5c2588adedb0a788de673e16dd0335b3821ce66042657b2654231",
+      "path": "data/ruler/qwen3/8192/niah_multiquery/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "vt",
+      "max_seq_length": 8192,
+      "n": 100,
+      "sha256": "784feb02fc264878032e4ff2f76486e8ea99a1be3087e07d2212c30f8194604e",
+      "path": "data/ruler/qwen3/8192/vt/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "niah_single_1",
+      "max_seq_length": 8192,
+      "n": 100,
+      "sha256": "f37a2228d5480d2b72540444a9abfc330a1412ab1104b1da57174739ad0bb7bf",
+      "path": "data/ruler/qwen3/8192/niah_single_1/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "qa_1",
+      "max_seq_length": 8192,
+      "n": 100,
+      "sha256": "4acdd5f20f7fd5b5ad32b39aaa5ca49590b2e0b1e01c4da1bee23a9c64d7408d",
+      "path": "data/ruler/qwen3/8192/qa_1/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "niah_multikey_3",
+      "max_seq_length": 16384,
+      "n": 100,
+      "sha256": "2e05ec94c96ec588d4fde98122cd695b9c44ef55f799c563f05037fc0c9c2eaf",
+      "path": "data/ruler/qwen3/16384/niah_multikey_3/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "niah_multivalue",
+      "max_seq_length": 16384,
+      "n": 100,
+      "sha256": "233eadf90067d241322dfde8e6f9f09109153d3fa1a30873992863cf73623a8f",
+      "path": "data/ruler/qwen3/16384/niah_multivalue/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "niah_multiquery",
+      "max_seq_length": 16384,
+      "n": 100,
+      "sha256": "af023d928e428c2c61f10cc41baf6605fac6c52e001fd439d898eee8a7adb24b",
+      "path": "data/ruler/qwen3/16384/niah_multiquery/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "vt",
+      "max_seq_length": 16384,
+      "n": 100,
+      "sha256": "9f3f4c76b13f2e4b903f3976d7341f0e3efe7dac50c11260145168f5dcd5b025",
+      "path": "data/ruler/qwen3/16384/vt/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "niah_single_1",
+      "max_seq_length": 16384,
+      "n": 100,
+      "sha256": "36c252aebd8ce658f9d654812a48c9a6ab5b5093e8c82e407c070376f87ea233",
+      "path": "data/ruler/qwen3/16384/niah_single_1/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "qa_1",
+      "max_seq_length": 16384,
+      "n": 100,
+      "sha256": "e775cd217f2f14bf8239762b8c23565e7a08f077638616890a78ae436b9bca55",
+      "path": "data/ruler/qwen3/16384/qa_1/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "niah_multikey_3",
+      "max_seq_length": 4096,
+      "n": 100,
+      "sha256": "753e816a6d062ec03cb768f6521bad8d868b00ec3105e7724ad4f1cfdea695b1",
+      "path": "data/ruler/qwen3/4096/niah_multikey_3/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "niah_multivalue",
+      "max_seq_length": 4096,
+      "n": 100,
+      "sha256": "bb72699be36fdd690b575827b7e08559f45745a49033976621bc3c577269431d",
+      "path": "data/ruler/qwen3/4096/niah_multivalue/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "niah_multiquery",
+      "max_seq_length": 4096,
+      "n": 100,
+      "sha256": "ab69e657b3eb55b899a77954fbb0ac71b60ed9e4c5c210d852d036d8966457c7",
+      "path": "data/ruler/qwen3/4096/niah_multiquery/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "vt",
+      "max_seq_length": 4096,
+      "n": 100,
+      "sha256": "1949681e2402bb5a9e39a99d48ad1dffe0a7bd75e4e88c0fb143429d78def952",
+      "path": "data/ruler/qwen3/4096/vt/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "niah_single_1",
+      "max_seq_length": 4096,
+      "n": 100,
+      "sha256": "f62c21f16da4e6907233af9b8783078c377fc9ae10840764a32cd7fd08e11646",
+      "path": "data/ruler/qwen3/4096/niah_single_1/validation.jsonl"
+    },
+    {
+      "tokenizer": "qwen3",
+      "tokenizer_repo": "Qwen/Qwen3-0.6B",
+      "tokenizer_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+      "task": "qa_1",
+      "max_seq_length": 4096,
+      "n": 100,
+      "sha256": "20f06783b766e0e6f791462b2004d9a85817558381dce3534e6b64714ebdd145",
+      "path": "data/ruler/qwen3/4096/qa_1/validation.jsonl"
+    }
+  ]
+}

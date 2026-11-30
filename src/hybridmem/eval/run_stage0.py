@@ -18,6 +18,7 @@ from pathlib import Path
 
 import torch
 import yaml
+from transformers import StoppingCriteria, StoppingCriteriaList
 
 from hybridmem.data.scoring import score_prediction
 from hybridmem.models.load import load_tokenizer_and_model
@@ -63,24 +64,75 @@ def _load_samples(path: Path) -> list[dict]:
     return rows
 
 
-def _generate(model, tok, prompt: str, max_new_tokens: int) -> tuple[str, int, int]:
+# Qwen3.5 sometimes opens a <think> block and spends the official RULER budget
+# (128 tokens for NIAH) before the answer. When that happens, keep generating
+# until the block closes and a short answer is out, or until this cap.
+THINK_HARD_CAP = 1024
+THINK_ANSWER_TOKENS = 64
+
+
+class _ThinkAwareStop(StoppingCriteria):
+    """Stop at the official budget unless a think block is still open."""
+
+    def __init__(self, prompt_len: int, official: int, open_id: int | None, close_id: int | None):
+        self.prompt_len = prompt_len
+        self.official = official
+        self.open_id = open_id
+        self.close_id = close_id
+
+    def __call__(self, input_ids, scores, **kwargs) -> bool:
+        gen = input_ids[0, self.prompt_len :]
+        n = int(gen.shape[0])
+        if n >= THINK_HARD_CAP:
+            return True
+        if self.open_id is None or self.close_id is None:
+            return n >= self.official
+        ids = gen.tolist()
+        if self.close_id in ids:
+            closed_at = ids.index(self.close_id)
+            return (n - closed_at - 1) >= THINK_ANSWER_TOKENS
+        if self.open_id not in ids and n >= self.official:
+            return True
+        return False
+
+
+def _special_id(tok, text: str) -> int | None:
+    ids = tok.encode(text, add_special_tokens=False)
+    if len(ids) == 1:
+        return int(ids[0])
+    return None
+
+
+def _generate(model, tok, prompt: str, max_new_tokens: int) -> tuple[str, int, int, bool]:
     encoded = tok(prompt, return_tensors="pt", add_special_tokens=True)
     input_ids = encoded["input_ids"]
     attention_mask = encoded.get("attention_mask")
     n_in = int(input_ids.shape[1])
+    stopper = StoppingCriteriaList(
+        [
+            _ThinkAwareStop(
+                n_in,
+                max_new_tokens,
+                _special_id(tok, "<think>"),
+                _special_id(tok, "</think>"),
+            )
+        ]
+    )
     with torch.inference_mode():
         sequences = model.generate(
             input_ids=input_ids,
             attention_mask=attention_mask,
-            max_new_tokens=max_new_tokens,
+            max_new_tokens=THINK_HARD_CAP,
             do_sample=False,
             use_cache=True,
+            stopping_criteria=stopper,
         )
     if hasattr(sequences, "sequences"):
         sequences = sequences.sequences
     new_tokens = sequences[0, n_in:]
     text = tok.decode(new_tokens, skip_special_tokens=False)
-    return text, n_in, int(new_tokens.shape[0])
+    extended = int(new_tokens.shape[0]) > max_new_tokens
+    return text, n_in, int(new_tokens.shape[0]), extended
 
 
 def run(config_path: Path, models_path: Path) -> None:
@@ -100,15 +152,26 @@ def run(config_path: Path, models_path: Path) -> None:
     by_name = {m["key"]: m for m in models_cfg["models"]}
     order = cfg.get("model_order") or [m["key"] for m in models_cfg["models"]]
 
-    # Gate tasks at each length, for every model, before the extra tasks.
-    # Length order in the config is the priority order.
+    # Gate tasks before the extra tasks. Within a phase, lengths follow the
+    # config (8K, then 16K, then 4K). Models rotate every `chunk` items so a
+    # run that stops early still has every model on the gate, not just the first.
+    chunk = int(cfg.get("chunk", 10))
+    # Optional per-model length allow-list. Used if 2B at 16K OOMs or is too slow.
+    model_lengths = {
+        key: {int(x) for x in lengths} for key, lengths in (cfg.get("model_lengths") or {}).items()
+    }
     blocks = []
     for phase, task_list in (("gate", cfg["gate_tasks"]), ("other", cfg.get("other_tasks") or [])):
         for length in cfg["lengths"]:
-            for key in order:
-                blocks.append((phase, int(length), key, list(task_list)))
+            for start in range(0, n_target, chunk):
+                stop = min(n_target, start + chunk)
+                for key in order:
+                    allowed = model_lengths.get(key)
+                    if allowed is not None and int(length) not in allowed:
+                        continue
+                    blocks.append((phase, int(length), key, list(task_list), start, stop))
 
-    for phase, length, key, tasks in blocks:
+    for phase, length, key, tasks, index_start, index_stop in blocks:
         spec = by_name[key]
         sample_root = data_root / spec["tokenizer"] / str(length)
         missing = [t for t in tasks if not (sample_root / t / "validation.jsonl").exists()]
@@ -126,7 +189,7 @@ def run(config_path: Path, models_path: Path) -> None:
             samples = _load_samples(sample_root / task / "validation.jsonl")
             by_task[task] = {int(s["index"]): s for s in samples}
         pending = []
-        for idx in range(n_target):
+        for idx in range(index_start, index_stop):
             for task in tasks:
                 if (task, length, idx) in done:
                     continue
@@ -136,7 +199,7 @@ def run(config_path: Path, models_path: Path) -> None:
                 group = TASK_GROUP[task]
                 pending.append((task, group, int(gen_tokens[group]), sample))
         if not pending:
-            print(f"skip {key} {length} {phase}: nothing pending", flush=True)
+            print(f"skip {key} {length} {phase} [{index_start},{index_stop}): nothing pending", flush=True)
             continue
         print(f"load {spec['repo']}@{spec['revision']} for {length} {phase} ({len(pending)} items)", flush=True)
         t_load = time.time()
@@ -149,7 +212,7 @@ def run(config_path: Path, models_path: Path) -> None:
                 gold = list(sample["outputs"])
                 t0 = time.time()
                 try:
-                    pred, n_in, n_out = _generate(model, tok, prompt, n_new)
+                    pred, n_in, n_out, think_extended = _generate(model, tok, prompt, n_new)
                     score = score_prediction(group, pred, gold)
                     sec = time.time() - t0
                     rec = {
@@ -166,6 +229,7 @@ def run(config_path: Path, models_path: Path) -> None:
                         "seed": int(cfg["seed"]),
                         "n_target": n_target,
                         "max_new_tokens": n_new,
+                        "think_extended": think_extended,
                         "ntok_in": n_in,
                         "ntok_out": n_out,
                         "score": score,

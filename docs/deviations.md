@@ -31,3 +31,15 @@ that draft or from `docs/phase0_resources.md`.
    draft already says "torch fallback on CPU".
 8. **Length definition.** 4K / 8K / 16K are RULER `max_seq_length` values,
    including the generation budget. Input token counts are stored per item.
+9. **Run order (2026-12-01, before the gate was called).** The scored grid is
+   filled 0.8B and 2B together, gate tasks only, 8K then 16K, n=50, then the
+   dense control, then a higher n and the 4K / single-needle cells. The gate
+   rule itself is unchanged.
+10. **Think-block budget.** Qwen3.5-2B, on the RULER base prompt, opened
+    `<think>` and used the entire official NIAH budget of 128 tokens inside
+    that block, so the answer was never scored. If a generation opens
+    `<think>` and has not closed it by the official budget, decoding continues
+    until `</think>` plus 64 tokens, or 1024 new tokens, whichever comes first.
+    Generations that never open `<think>` still stop at the official budget
+    (or EOS). The same rule applies to every model. Rows cut off inside an
+    unclosed think block are not kept.

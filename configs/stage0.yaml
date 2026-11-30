@@ -1,30 +1,31 @@
 # Stage-0 execution config. The gate rule is in src/hybridmem/eval/verdict.py
 # and docs/stage0_protocol.md. Do not retune it after seeing scores.
 seed: 1000
-n: 100
-# Priority order. 8K is the first preregistered gate length; 16K is the second;
-# 4K is required reporting and is not part of the gate.
-lengths: [8192, 16384, 4096]
+# Phase 1 target. Indices already scored are skipped, so raising this later
+# continues the same items. 4K, NIAH-single, QA, and the dense controls are a
+# later phase: leave them out of this file until the 0.8B-vs-2B gate cells exist.
+n: 50
+# 8K first (a complete 8K comparison can call the gate), then 16K.
+lengths: [8192, 16384]
 gate_tasks:
   - niah_multikey_3
   - niah_multivalue
   - niah_multiquery
   - vt
-other_tasks:
-  - niah_single_1
-  - qa_1
+# Deferred until the hybrid gate cells are filled.
+other_tasks: []
 # Official RULER tokens_to_generate (scripts/data/synthetic/constants.py).
 gen_tokens:
   niah: 128
   variable_tracking: 30
   qa: 32
-# Smallest models first so a memory failure on 2B/1.7B still leaves the
-# 0.8B vs 0.6B comparison, which is enough for the gate.
+# 0.8B and 2B alternate. Qwen3-0.6B is added after these two have n=50
+# on the gate tasks. Qwen3-1.7B waits until after that.
 model_order:
   - qwen35-0.8b
-  - qwen3-0.6b
   - qwen35-2b
-  - qwen3-1.7b
+# Item indices per model before swapping. 5 indices x 4 tasks, then the sibling.
+chunk: 5
 threads: 4
 dtype: bfloat16
 bootstrap_resamples: 10000
